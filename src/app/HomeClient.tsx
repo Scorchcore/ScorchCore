@@ -2,7 +2,7 @@
 
 import { ArrowRight, Flame, HelpCircle, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ForgeProcess from "@/components/landing/ForgeProcess";
 import Hero from "@/components/landing/Hero";
 import Problem from "@/components/landing/Problem";
@@ -76,6 +76,20 @@ function HomeFaqSection() {
 export default function Home() {
   const [showBanner, setShowBanner] = useState(false);
   const { isConnected } = useWallet();
+  const [forgeDemoOpen, setForgeDemoOpen] = useState(false);
+  const forgeTriggerId = useRef<string | null>(null);
+
+  function openForgeDemo(triggerId: string) {
+    forgeTriggerId.current = triggerId;
+    setForgeDemoOpen(true);
+  }
+
+  useEffect(() => {
+    if (!forgeDemoOpen && forgeTriggerId.current) {
+      document.getElementById(forgeTriggerId.current)?.focus();
+      forgeTriggerId.current = null;
+    }
+  }, [forgeDemoOpen]);
 
   // Mostrar banner por 5 segundos cuando se conecta
   useEffect(() => {
@@ -131,10 +145,14 @@ export default function Home() {
         </div>
       )}
 
-      <Hero />
+      <Hero onTryForge={() => openForgeDemo("hero-forge-trigger")} />
       <Problem />
       <ForgeProcess />
-      <Transmute />
+      <Transmute
+        demoStarted={forgeDemoOpen}
+        onTransmute={() => openForgeDemo("altar-forge-trigger")}
+        onCloseDemo={() => setForgeDemoOpen(false)}
+      />
       <WhitelistSection />
 
       <HomeFaqSection />

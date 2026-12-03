@@ -3,11 +3,13 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import ForgeDemo from "./forge-demo/ForgeDemo";
 
 type TransmuteProps = {
-  onTransmute?: () => void;
+  onTransmute: () => void;
+  demoStarted: boolean;
+  onCloseDemo: () => void;
   disabled?: boolean;
   ariaLabel?: string;
 };
@@ -32,6 +34,8 @@ const assets = {
 
 export default function Transmute({
   onTransmute,
+  demoStarted,
+  onCloseDemo,
   disabled = false,
   ariaLabel = "Transmute",
 }: TransmuteProps) {
@@ -39,7 +43,14 @@ export default function Transmute({
   const backgroundRef = useRef<HTMLDivElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
   const actionRef = useRef<HTMLDivElement>(null);
-  const [demoStarted, setDemoStarted] = useState(false);
+  const demoHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!demoStarted) return;
+    const heading = demoHeadingRef.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [demoStarted]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -49,7 +60,7 @@ export default function Transmute({
     const center = centerRef.current;
     const action = actionRef.current;
 
-    if (!section || !background || !center || !action) return;
+    if (demoStarted || !section || !background || !center || !action) return;
 
     const context = gsap.context(() => {
       const media = gsap.matchMedia();
@@ -100,17 +111,11 @@ export default function Transmute({
     }, section);
 
     return () => context.revert();
-  }, []);
-
-  const handleClick = () => {
-    if (!disabled) {
-      setDemoStarted(true);
-      onTransmute?.();
-    }
-  };
+  }, [demoStarted]);
 
   return (
     <section
+      id="forge-demo"
       ref={sectionRef}
       className="transmute-section alchemy-copy relative isolate overflow-hidden bg-deep-abyss text-white"
     >
@@ -128,7 +133,28 @@ export default function Transmute({
       <div className="transmute-stage relative z-2 mx-auto flex min-h-svh w-full max-w-4xl flex-col items-center justify-center px-5 py-20 md:px-8 md:py-24">
         {demoStarted ? (
           <div className="relative z-2 w-full">
-            <ForgeDemo onExit={() => setDemoStarted(false)} />
+            <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2
+                  ref={demoHeadingRef}
+                  tabIndex={-1}
+                  className="alchemy-heading-strong scroll-mt-24 text-2xl sm:text-3xl"
+                >
+                  Forge Simulation
+                </h2>
+                <p className="mt-1 text-sm text-cyan-50/85">
+                  No wallet required · Simulation only
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onCloseDemo}
+                className="inline-flex min-h-11 items-center border border-cyan-100/30 bg-black/70 px-3 text-sm text-cyan-50 hover:border-ethereal-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ethereal-cyan"
+              >
+                Exit Simulation
+              </button>
+            </div>
+            <ForgeDemo onExit={onCloseDemo} />
           </div>
         ) : (
           <>
@@ -149,10 +175,11 @@ export default function Transmute({
             <div ref={actionRef} className="transmute-action">
               <button
                 type="button"
+                id="altar-forge-trigger"
                 className="transmute-button"
                 aria-label={ariaLabel}
                 disabled={disabled}
-                onClick={handleClick}
+                onClick={onTransmute}
               >
                 <Image
                   src={assets.button.src}
