@@ -4,12 +4,13 @@ import { SurvivorLink } from "@/components/survivor/SurvivorLink";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { Hammer } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const emberCount = 22;
 const runeMarks = ["ᚠ", "ᚱ", "ᚲ", "ᚷ", "ᛟ", "ᛞ"];
 
-export default function Hero() {
+export default function Hero({ onTryForge }: { onTryForge: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -265,10 +266,29 @@ export default function Hero() {
               Awaken your dormant assets and forge the future of Digital Alchemy
             </h1>
             <p className="scorch-hero__subtitle alchemy-copy text-ethereal-cyan mx-auto mt-7 max-w-3xl text-pretty text-base leading-7 opacity-85 drop-shadow-[0_0_18px_rgba(0,0,0,0.9)] md:text-xl md:leading-8">
-              A deflationary Forge & Collect-to-Earn Protocol with a programmed
-              scarcity of 2.1 Billion $CORE tokens.
+              Turn dormant assets into Geodes, then hatch them into collectible
+              CoreMiners on Ronin.
             </p>
-            <SurvivorLink />
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 [&>a]:mt-0">
+              <button
+                id="hero-forge-trigger"
+                type="button"
+                aria-controls="forge-demo"
+                aria-describedby="hero-forge-disclaimer"
+                onClick={onTryForge}
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-magma-gold/60 bg-black/75 px-3 py-2 text-sm font-semibold text-magma-gold shadow-[0_0_22px_rgba(240,106,18,0.2)] transition-colors hover:border-magma-gold hover:bg-orange-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magma-gold sm:px-5"
+              >
+                <Hammer aria-hidden="true" className="h-4 w-4" />
+                Try the Forge
+              </button>
+              <SurvivorLink />
+            </div>
+            <p
+              id="hero-forge-disclaimer"
+              className="mt-0.5 text-xs text-cyan-50/85"
+            >
+              No wallet required · Simulation only
+            </p>
           </div>
 
           <div className="absolute bottom-8 left-1/2 z-10 h-12 w-px -translate-x-1/2 overflow-hidden bg-cyan-100/10">

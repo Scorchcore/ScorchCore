@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { ConnectWallet } from "@/components/wallet";
-import { PUBLIC_NAV_ITEMS } from "@/lib/constants/routes";
+import { PUBLIC_NAV_ITEMS, ROUTES } from "@/lib/constants/routes";
 import { useWallet } from "@/lib/hooks/user/useWallet";
 import { ScorchNavLink } from "./ScorchNavLink";
 
@@ -25,17 +25,20 @@ export const Header: React.FC = () => {
     { href: "/analytics", label: "Analytics" },
     { href: "/collection", label: "Collections" },
     { href: "/trustscore", label: "TrustScore" },
-    { href: "/economy", label: "Economy" },
+    { href: ROUTES.ECONOMY, label: "Economy" },
     { href: "/vesting", label: "Vesting" },
     { href: "/scholarship", label: "Scholarships" },
     { href: "/airdrop", label: "Airdrops" },
     { href: "/minigames", label: "Minigames" },
   ];
-  const dropdownLinks = appLinks.slice(4);
-  const isMoreActive = dropdownLinks.some((link) => pathname === link.href);
   const isPublicRoute =
     pathname === "/" ||
     PUBLIC_NAV_ITEMS.some((link) => pathname === (link.href as string));
+  const dropdownLinks = appLinks
+    .slice(4)
+    .filter((link) => !isPublicRoute || link.href !== ROUTES.ECONOMY);
+  const isMoreActive = dropdownLinks.some((link) => pathname === link.href);
+  const showDashboardOnly = pathname === "/" || pathname === ROUTES.ECONOMY;
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -86,11 +89,11 @@ export const Header: React.FC = () => {
           {isConnected && (
             <>
               <div className="mx-1 h-7 w-px bg-linear-to-b from-transparent via-orange-300/35 to-transparent" />
-              {pathname === "/" ? (
+              {showDashboardOnly ? (
                 <ScorchNavLink
                   href="/dashboard"
                   label="Dashboard"
-                  isActive={(pathname as string) === "/dashboard"}
+                  isActive={false}
                 />
               ) : (
                 <>
@@ -196,25 +199,27 @@ export const Header: React.FC = () => {
                 <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-100/55">
                   App
                 </p>
-                {pathname === "/" ? (
+                {showDashboardOnly ? (
                   <ScorchNavLink
                     href="/dashboard"
                     label="Dashboard"
                     variant="mobile"
-                    isActive={(pathname as string) === "/dashboard"}
+                    isActive={false}
                     onClick={() => setIsMobileMenuOpen(false)}
                   />
                 ) : (
-                  appLinks.map((link) => (
-                    <ScorchNavLink
-                      key={link.href}
-                      href={link.href}
-                      label={link.label}
-                      variant="mobile"
-                      isActive={pathname === link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    />
-                  ))
+                  appLinks
+                    .filter((link) => link.href !== ROUTES.ECONOMY)
+                    .map((link) => (
+                      <ScorchNavLink
+                        key={link.href}
+                        href={link.href}
+                        label={link.label}
+                        variant="mobile"
+                        isActive={pathname === link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      />
+                    ))
                 )}
               </div>
             )}

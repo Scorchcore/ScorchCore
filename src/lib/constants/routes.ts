@@ -14,6 +14,7 @@ export const ROUTES = {
   TERMINOLOGY: "/terminology",
   TOKENOMICS: "/tokenomics",
   TEAM: "/team",
+  ECONOMY: "/economy",
 } as const;
 
 export const NAV_ITEMS = [
@@ -28,5 +29,6 @@ export const NAV_ITEMS = [
 export const PUBLIC_NAV_ITEMS = [
   { label: "Terminology", href: ROUTES.TERMINOLOGY, icon: "📖" },
   { label: "Tokenomics", href: ROUTES.TOKENOMICS, icon: "📊" },
+  { label: "Economy", href: ROUTES.ECONOMY, icon: "📈" },
   { label: "Team", href: ROUTES.TEAM, icon: "👥" },
 ] as const;

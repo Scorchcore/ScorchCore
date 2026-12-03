@@ -139,7 +139,7 @@ interface ForgeTourProps {
 export default function ForgeTour({ stepKey, onPrevious }: ForgeTourProps) {
   const [run, setRun] = useState(false);
 
-  // RRe-open the tip whenever the stage (stepKey) changes
+  // Re-open the tip whenever the stage (stepKey) changes
   useEffect(() => {
     setRun(Boolean(stepKey));
   }, [stepKey]);
@@ -184,7 +184,8 @@ export default function ForgeTour({ stepKey, onPrevious }: ForgeTourProps) {
         scrollDuration: 0,
         scrollOffset: 0,
         buttons: ["close"],
-        overlayColor: "rgba(2,6,7,0.66)",
+        hideOverlay: true,
+        disableFocusTrap: true,
         spotlightPadding: 8,
         zIndex: 60,
       }}
