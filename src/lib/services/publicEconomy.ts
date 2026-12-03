@@ -17,7 +17,7 @@ export const ECONOMY_ADDRESSES = {
 const client = createPublicClient({
   chain: saigon,
   transport: http(saigon.rpcUrls.default.http[0], {
-    timeout: 5000,
+    timeout: 8000,
     retryCount: 0,
   }),
 });

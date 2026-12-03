@@ -2224,3 +2224,13 @@ body {
     transform: scale(1.04);
   }
 }
+
+@media (max-width: 390px) and (max-height: 700px) {
+  .scorch-hero__content {
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .scorch-hero__title {
+    font-size: clamp(1.9rem, 9.5vw, 2.25rem);
+  }
+}
