@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="Vista de prueba de la temporada de transmutación de ScorchCore Protocol.">
+<title>La Primera Forja | ScorchCore Protocol</title>
+<link rel="stylesheet" href="forge.css">
+<script src="forge.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Ir al contenido</a>
+<header class="top shell">
+  <a class="brand" href="/" aria-label="Volver a ScorchCore Protocol"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 2 32 11V25L18 36 4 25V11Z" fill="#231a13" stroke="#bb7446" stroke-width="1.5"/><path d="m18 8 7 10-7 13-7-13z" fill="#f56b31"/><path d="m18 8 0 18 7-8z" fill="#ffcb77"/></svg><span>SCORCHCORE<small>PROTOCOL</small></span></a>
+  <nav aria-label="Menú de temporada">
+    <button type="button" data-view="forja" aria-current="page">Forja</button>
+    <button type="button" data-view="pase">Pase</button>
+    <button type="button" data-view="boveda">Bóveda</button>
+    <button type="button" data-view="comunidad">Comunidad</button>
+  </nav>
+  <strong class="demo-tag">SEASON 0 · DEMO</strong>
+</header>
+<main class="shell" id="content">
+  <div class="intro">
+    <div><p class="kicker">VISTA PREVIA DE TEMPORADA 01 <span>·</span> ALQUIMIA DIGITAL</p><h1>La Primera <em>Forja</em></h1><p class="lead">Elige la naturaleza de tu núcleo. Activa el altar y descubre qué emerge.</p></div>
+    <div class="resources" aria-label="Recursos de prueba">
+      <div><span>◈</span><b id="ore">10</b><small>Mineral</small></div>
+      <div><span>ϟ</span><b id="energy">8</b><small>Energía</small></div>
+      <div><span>✧</span><b id="total">0</b><small>Puntos</small></div>
+    </div>
+  </div>
+  <section id="forja" aria-labelledby="forge-title">
+    <h2 id="forge-title" class="sr">Terminal de transmutación</h2>
+    <div class="forge-grid">
+      <div class="stage frame" data-kind="aqua">
+        <div class="stage-title"><span class="state-light"></span> ALTAR DE GÉNESIS <span>PROTOCOLO PETIT</span></div>
+        <div class="orbital" aria-hidden="true"><img src="geoda.svg" alt="" width="640" height="460"></div>
+        <div class="stage-bottom"><span>◈ NÚCLEO <b id="stage-class">AQUA</b></span><span id="stage-state">EN ESPERA</span></div>
+      </div>
+      <div class="frame panel">
+        <div class="subline">CÁMARA DE TRANSMUTACIÓN</div>
+        <h2>Configura la geoda</h2>
+        <p>La demo abre la liga <strong>Petit</strong>. Elige una de tres naturalezas de prueba.</p>
+        <div class="tiers" aria-label="Ligas de la Forja"><span class="tier-on">Petit · Activa</span><span>High</span><span>Animal</span><span>Ultramech</span><span>Tank</span></div>
+        <div class="class-grid" role="group" aria-label="Naturaleza de la geoda">
+          <button type="button" data-kind="aqua" aria-pressed="true"><i>◇</i>Aqua</button>
+          <button type="button" data-kind="planta" aria-pressed="false"><i>✿</i>Planta</button>
+          <button type="button" data-kind="bestia" aria-pressed="false"><i>⟁</i>Bestia</button>
+        </div>
+        <div class="cost">Costo de prueba <strong>2 mineral + 1 energía</strong></div>
+        <button class="transmute" type="button" id="transmute"><span>◈</span> TRANSMUTAR</button>
+        <div class="result" id="forge-result" aria-live="polite"><strong>Sin transmutaciones aún</strong><span>Tu primer resultado queda guardado en la Bóveda.</span></div>
+        <button type="button" class="line" id="resupply">Recargar mineral y energía de prueba</button>
+        <small class="muted footer-note">No usa wallet real, firmas, gas ni blockchain.</small>
+      </div>
+    </div>
+    <div class="catalog-strip frame"><div><strong>5</strong><span>ligas</span></div><b>×</b><div><strong>9</strong><span>clases</span></div><b>×</b><div><strong>7</strong><span>resultados por cruce</span></div><b>=</b><div><strong>315</strong><span>CoreMiners del sistema completo</span></div><small>La demo no contiene la colección completa.</small></div>
+  </section>
+  <section id="pase" hidden aria-labelledby="pass-title">
+    <div class="frame panel full">
+      <div class="subline">PASE GRATUITO · 4 SEMANAS</div><h2 id="pass-title">Diario de la Forja</h2>
+      <p>Prueba los cuatro capítulos desde ahora. No hay calendario activo ni premios reales.</p>
+      <div class="pass-stats"><div><strong id="pass-game">0 / 600</strong><span>puntos de Forja</span></div><div><strong id="pass-social">0 / 60</strong><span>puntos de comunidad</span></div><div><strong id="pass-level">0 / 4</strong><span>hitos desbloqueados</span></div></div>
+      <progress id="progress" max="600" value="0" aria-label="Puntos de los capítulos"></progress>
+      <ul class="chapter-grid" id="chapters"></ul>
+      <p class="muted">Los hitos del pase dependen solo de la Forja. La actividad social es opcional.</p>
+    </div>
+  </section>
+  <section id="boveda" hidden aria-labelledby="vault-title">
+    <div class="frame panel full"><div class="subline">COLECCIÓN LOCAL</div><h2 id="vault-title">Bóveda de CoreMiners</h2><p>Fichas ilustrativas de la colección de prueba. No son NFTs emitidos.</p>
+      <div class="vault" id="inventory"></div>
+      <div id="inspection" class="inspection" aria-live="polite"></div>
+      <button type="button" class="line" data-jump="forja">Volver al altar</button>
+    </div>
+  </section>
+  <section id="comunidad" hidden aria-labelledby="community-title">
+    <div class="frame panel full community-banner"><div class="subline">COMUNIDAD DE PRUEBA</div><h2 id="community-title">La voz de la Forja</h2><p>Conexiones y reacciones locales. No pedimos credenciales ni publicamos o verificamos acciones externas.</p></div>
+    <div class="community-grid">
+      <div class="frame panel"><div class="subline">VÍNCULOS</div><h3>Conecta redes de prueba</h3><p>Conectar al menos una red suma 20 puntos de comunidad.</p>
+        <div class="social-row"><span class="social-icon">𝕏</span><div><b>X</b><small id="x-status"></small></div><button type="button" class="line" data-connect="x"></button></div>
+        <div class="social-row"><span class="social-icon disc">◎</span><div><b>Discord</b><small id="discord-status"></small></div><button type="button" class="line" data-connect="discord"></button></div>
+      </div>
+      <div class="frame panel"><div class="subline">ENCUESTA · 20 PTS</div><h3>¿Qué naturaleza quieres ver después?</h3><p>Tu voto se puede cambiar y la misión cuenta una vez.</p><div class="poll" role="group" aria-label="Voto de preferencia"><button type="button" data-vote="Aqua">Aqua</button><button type="button" data-vote="Planta">Planta</button><button type="button" data-vote="Bestia">Bestia</button></div><p id="poll-status" class="muted"></p></div>
+      <div class="frame panel"><div class="subline">REACCIÓN · 20 PTS</div><h3>La cámara ya está despierta</h3><p>Reacciona al anuncio de apertura. Las reacciones se guardan solo aquí.</p><div class="poll" role="group" aria-label="Reacción al anuncio"><button type="button" data-react="Fuego">🔥 Fuego</button><button type="button" data-react="Energía">⚡ Energía</button></div><p id="react-status" class="muted"></p></div>
+      <div class="frame panel"><div class="subline">BORRADOR PARA COMPARTIR</div><h3>Invita a un Prospector</h3><p>Copia una invitación si quieres compartirla tú. No suma puntos ni publica un mensaje.</p><label class="sr" for="draft">Borrador de invitación</label><textarea readonly rows="3" id="draft">La Primera Forja de ScorchCore está encendida. ¿Qué naturaleza elegirías para tu primera geoda: Aqua, Planta o Bestia? #ScorchCore</textarea><button class="line" id="copy" type="button">Copiar borrador</button></div>
+    </div>
+  </section>
+  <p class="status muted" id="notice" role="status"></p>
+</main>
+<footer class="shell bottom"><span>SCORCHCORE PROTOCOL</span><span>Progreso guardado en este navegador · Solo simulación</span></footer>
+</body>
+</html>
