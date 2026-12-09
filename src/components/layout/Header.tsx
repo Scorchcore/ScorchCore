@@ -11,6 +11,27 @@ import { PUBLIC_NAV_ITEMS } from "@/lib/constants/routes";
 import { useWallet } from "@/lib/hooks/user/useWallet";
 import { ScorchNavLink } from "./ScorchNavLink";
 
+const SEASON_ZERO_DEMO_PATH = "/season-0/index.html";
+
+function SeasonZeroLink({
+  mobile = false,
+  onClick,
+}: {
+  mobile?: boolean;
+  onClick?: () => void;
+}) {
+  return (
+    // This standalone demo is a public asset, not a Next.js app route.
+    <a
+      href={SEASON_ZERO_DEMO_PATH}
+      onClick={onClick}
+      className={`scorch-nav-link scorch-nav-link--${mobile ? "mobile" : "desktop"}`}
+    >
+      <span className="scorch-nav-label">[ SEASON 0 ]</span>
+    </a>
+  );
+}
+
 export const Header: React.FC = () => {
   const { isConnected } = useWallet();
   const pathname = usePathname();
@@ -81,6 +102,8 @@ export const Header: React.FC = () => {
                 isActive={pathname === (link.href as string)}
               />
             ))}
+
+          <SeasonZeroLink />
 
           {/* App Links - only when connected */}
           {isConnected && (
@@ -178,6 +201,10 @@ export const Header: React.FC = () => {
               <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-100/55">
                 Learn
               </p>
+              <SeasonZeroLink
+                mobile
+                onClick={() => setIsMobileMenuOpen(false)}
+              />
               {PUBLIC_NAV_ITEMS.map((link) => (
                 <ScorchNavLink
                   key={link.href}
