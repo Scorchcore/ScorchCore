@@ -1,6 +1,6 @@
 # ScorchCore Universe — Registro maestro de proyectos
 
-**Versión del registro:** 1.0 · **Fecha de corte:** 23 de diciembre de 2026
+**Versión del registro:** 1.1 · **Fecha de corte:** 30 de diciembre de 2026
 
 Este documento registra los proyectos y conceptos del universo ScorchCore Protocol. Es un inventario de desarrollo, no un anuncio de lanzamiento, ni un compromiso comercial o de fechas. Cada juego mantiene su propio desarrollo y repositorio cuando existe; este registro central no fusiona sus códigos, economías ni partidas.
 
@@ -44,6 +44,7 @@ Las fases F5 y F6 no se consideran cumplidas por la sola existencia de un reposi
 | SCP-09 | **ScorchCore: Resonance Breach** | Arena de acción en tiempo real | F2 · Alfa jugable privada | Demo web privada sin instalación con 63 CoreMiners seleccionables y vista previa de ataques animados a velocidad normal y en cámara lenta (0,4×). Falta validar el combate por equipos y el modo aventura. |
 | SCP-10 | **ScorchCore: Forge & Survive** | Expedición y supervivencia experimental en Godot | F1 · Prototipo jugable | Primera expedición de prueba. Siguiente: definir alcance, bucle principal y arquitectura independiente. |
 | SCP-11 | **ScorchCore Gachapon Petit** | Experiencia interactiva de revelación de geodas Petit | F4 · Demo web pública gratuita | [Gachapon Petit](https://gacha.scorchcore.xyz/); ticket de prueba, máquina, 9 naturalezas equiprobables y animaciones de revelación. No implica pagos, acuñación ni recompensas económicas reales. Siguiente: refinamiento visual, accesibilidad y evaluación de cualquier integración futura por separado. |
+| SCP-12 | **ScorchCore: Rift Rush** | Carreras arcade por tierra y aire | F2 · Alfa jugable privada | 30 de diciembre de 2026. Circuito Ember Canyon de 1.200 m, tres rivales de IA y 63 CoreMiners con aceleración y poderes combinados. Pruebas simuladas completadas con los 63 corredores. Siguiente hito previsto: validar el equilibrio en dispositivos móviles. |
 
 **Resumen:** 11 proyectos principales registrados: 3 vistas públicas, 7 alfas privadas y 1 prototipo. Las fases son una clasificación conservadora del trabajo existente, no una certificación de producto terminado. Los repositorios privados y las URLs de pruebas cerradas se mantienen con su acceso actual; no se publican sus rutas ni recursos en este registro.
 
@@ -84,3 +85,4 @@ Los archivos de arte, modelos y código originales se conservan en sus ubicacion
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 1.0 | 2026-12-23 | Registro inicial de 11 proyectos, cuatro conceptos/extensiones y recursos compartidos. |
+| 1.1 | 2026-12-30 | Incorporación de Rift Rush como SCP-12. El catálogo principal reúne 12 proyectos. |
