@@ -12,6 +12,8 @@
 
 [Demo](https://scorchcore.xyz) · [Whitepaper](#) · [Contacto](mailto:soporte@scorchcore.xyz)
 
+[**Universo ScorchCore — registro de proyectos y conceptos**](./docs/SCORCHCORE-UNIVERSE.md)
+
 </div>
 
 ---
